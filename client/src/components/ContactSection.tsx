@@ -56,9 +56,7 @@ export default function ContactSection() {
               Let's Connect
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Interested in collaboration, PhD opportunities, or research
-              discussions? I'm always open to exploring new frontiers in
-              robotics and perception.
+              Hiring for robotics perception, autonomy or robot learning roles in the UK? I'd like to hear from you.
             </p>
 
             <div className="space-y-8 mb-12">

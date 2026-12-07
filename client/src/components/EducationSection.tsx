@@ -22,7 +22,7 @@ const education: Education[] = [
     institution: "University College London",
     institutionUrl: "https://www.ucl.ac.uk/computer-science/",
     location: "London, UK",
-    period: "Sep 2024 – Dec 2025",
+    period: "Sep 2024 – Sep 2025",
     grade: "Merit",
     thesis:
       "Hybrid 3D Reconstruction Pipeline for Cultural Heritage Preservation in Extreme Environments",
@@ -40,7 +40,7 @@ const education: Education[] = [
   {
     id: "btech",
     degree: "B.Tech",
-    field: "Artificial Intelligence Engineering",
+    field: "Computer Science & Engineering (Artificial Intelligence)",
     institution: "Amrita Vishwa Vidyapeetham",
     institutionUrl: "https://www.amrita.edu/",
     location: "Kerala, India",

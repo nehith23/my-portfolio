@@ -10,7 +10,7 @@ interface Experience {
   organizationUrl?: string;
   location: string;
   period: string;
-  type: "Research" | "Startup" | "Ambassador" | "Intern";
+  type: "Independent" | "Research" | "Startup" | "Ambassador" | "Intern";
   description: string[];
   achievements?: string[];
 }
@@ -18,21 +18,42 @@ interface Experience {
 export default function ExperienceSection() {
   const experiences: Experience[] = [
     {
+      id: "0",
+      title: "Independent Robotics Researcher",
+      organization: "Self-directed",
+      location: "London, UK",
+      period: "January 2026 – Present",
+      type: "Independent",
+      description: [
+        "Phone-push world model: filmed 33 tabletop pushes, trained a dynamics model on 424 real transitions, and planned pushes for a simulated Franka Panda. 23 of 24 held-out targets reached within 5 mm (median 3.85 mm).",
+        "Visibility-aware 3D change detection: reconstructed two phone videos of a room in one shared frame with VGGT. A free-space visibility check cut false alarms from 23 to 0 on an unchanged held-out room.",
+        "ROS 2 trajectory navigation: spline smoothing, a trapezoidal velocity profile, Pure Pursuit and a LiDAR safety layer for a TurtleBot3. 0.4 cm mean cross-track error in kinematic simulation, 38 unit tests, Docker.",
+        "Visual SLAM rover (in progress): built from raw components, with firmware and a ROS 2 bridge streaming timestamped wheel and IMU data. SLAM is next, built in simulation first.",
+      ],
+      achievements: [
+        "Real data, honest baselines",
+        "Held-out evaluation",
+        "Reproducible code",
+      ],
+    },
+    {
       id: "1",
       title: "Graduate Research Assistant",
       organization: "UCL HereEast",
       organizationUrl: "https://www.ucl.ac.uk/here-east/",
       location: "London, UK",
-      period: "May 2025 – December 2025",
+      period: "April 2025 – September 2025",
       type: "Research",
       description: [
-        "Conducted research on hybrid 3D reconstruction for cultural heritage preservation, combining photogrammetry, LiDAR, and neural rendering.",
-        "Collaborated with cross-functional research teams to design experiments and advance state-of-the-art 3D reconstruction.",
+        "Captured 3,618 frames (iPhone 15 Pro stills and 4K video) plus Livox Mid-360 LiDAR through ROS 2 rosbags, at three lighting levels (80, 240 and 470 lux).",
+        "Wrote the fusion step that moves COLMAP camera poses into the LiDAR metric frame (ICP transform, SVD re-orthonormalisation), with 4.5 to 5.8 cm alignment RMS across all six capture conditions.",
+        "Found that stills registered 95% of frames versus 77% for video, so used stills for geometry and video frames as extra training views.",
+        "Trained 3D Gaussian Splatting on the corrected poses and showed that brighter light (470 lux) made results worse because of specular glare.",
       ],
       achievements: [
-        "Novel hybrid reconstruction approach",
-        "Multi-agent drone coordination",
-        "Faculty collaboration",
+        "LiDAR and camera fusion",
+        "3D Gaussian Splatting",
+        "MSc thesis",
       ],
     },
     {
@@ -40,9 +61,10 @@ export default function ExperienceSection() {
       title: "Student Entrepreneur",
       organization: "AquaScout",
       location: "London, UK",
-      period: "November 2024 – March 2025",
+      period: "November 2024 – January 2026",
       type: "Startup",
       description: [
+        "Co-founded AquaScout, a student venture building drone-based water quality testing, and led its technical side as CTO.",
         "Won UCL Xplore programme competition among 50+ teams with drone-based water quality testing proposal",
         "Completed 12-week Venture Builder programme, developing business model, market analysis, and go-to-market strategy",
         "Designed technical architecture for autonomous UAV water monitoring system with preliminary simulation validation",

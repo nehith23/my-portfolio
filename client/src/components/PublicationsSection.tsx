@@ -6,7 +6,6 @@ import {
   Calendar,
   Users,
   ArrowUpRight,
-  FileText,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -16,7 +15,7 @@ interface Publication {
   authors: string;
   venue: string;
   year: string;
-  status: "published" | "in-preparation";
+  status: "published";
   abstract?: string;
   keywords: string[];
   link?: string;
@@ -91,33 +90,9 @@ export default function PublicationsSection() {
       keywords: ["Computer Vision", "Deep Learning", "Object Detection"],
       link: "https://ieeexplore.ieee.org/document/10452204/metrics#metrics",
     },
-    {
-      id: "5",
-      title:
-        "Hybrid 3D Reconstruction Pipeline for Cultural Heritage Preservation in Extreme Environments",
-      authors: "Vemulapalli, N. S.",
-      venue: "Target: Graphics and Cultural Heritage (GCH)",
-      year: "2026",
-      status: "in-preparation",
-      keywords: ["3D Reconstruction", "Computer Vision", "Cultural Heritage"],
-    },
-    {
-      id: "6",
-      title:
-        "Self-Reconfigurable Robots for Space Exploration & Morphology-Shifting Simulation",
-      authors: "Vemulapalli, N. S.",
-      venue:
-        "Target: International Conference on Robotics and Automation (ICRA)",
-      year: "2026",
-      status: "in-preparation",
-      keywords: ["Robotics", "Space Exploration", "Reconfigurable Systems"],
-    },
   ];
 
   const published = publications.filter((p) => p.status === "published");
-  const inPreparation = publications.filter(
-    (p) => p.status === "in-preparation",
-  );
 
   const handleViewPublication = (link?: string) => {
     if (link) window.open(link, "_blank");
@@ -134,14 +109,10 @@ export default function PublicationsSection() {
       <div className="group h-full bg-card/30 backdrop-blur-sm border border-white/5 rounded-xl p-8 hover:border-accent/30 transition-all duration-300 flex flex-col">
         <div className="flex justify-between items-start mb-4 gap-4">
           <Badge
-            variant={pub.status === "published" ? "default" : "secondary"}
-            className={
-              pub.status === "published"
-                ? "bg-accent/10 text-accent border-accent/20 hover:bg-accent/20"
-                : "bg-yellow-500/10 text-yellow-400 border-yellow-500/20 hover:bg-yellow-500/20"
-            }
+            variant="default"
+            className="bg-accent/10 text-accent border-accent/20 hover:bg-accent/20"
           >
-            {pub.status === "published" ? "Published" : "In Preparation"}
+            Published
           </Badge>
           <span className="text-sm text-muted-foreground font-mono">
             {pub.year}
@@ -213,35 +184,6 @@ export default function PublicationsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {published.map((pub, index) => renderPublicationCard(pub, index))}
         </div>
-
-        {/* In Preparation Section */}
-        {inPreparation.length > 0 && (
-          <>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mt-20 mb-10"
-            >
-              <div className="flex items-center gap-4">
-                <FileText className="w-5 h-5 text-yellow-400" />
-                <h3 className="text-2xl font-display font-medium text-white/80">
-                  In Preparation
-                </h3>
-                <div className="flex-1 h-px bg-white/10" />
-              </div>
-              <p className="text-sm text-muted-foreground mt-2 ml-9">
-                Upcoming manuscripts targeting top-tier venues.
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {inPreparation.map((pub, index) =>
-                renderPublicationCard(pub, index),
-              )}
-            </div>
-          </>
-        )}
       </div>
     </section>
   );

@@ -33,278 +33,259 @@ interface Project {
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
-      id: "9",
+      id: "1",
       title: "Visual SLAM Rover",
       description:
-        "Building a compact autonomous rover for room mapping and navigation using monocular visual-inertial SLAM, wheel odometry, and ROS 2.",
+        "A two-wheeled rover built from raw components to map and navigate a room without LiDAR, using wheel and gyro odometry with RTAB-Map on learned monocular depth.",
       fullDescription:
-        "An end-to-end robotics project combining embedded firmware, calibrated sensing, and ROS 2 autonomy. The rover uses an ESP32 with quadrature-encoded N20 motors, an MPU6050 IMU, and a Logitech C270 webcam to support monocular-inertial SLAM without LiDAR. The roadmap includes EKF sensor fusion, Nav2 autonomous navigation, and voice-controlled interaction.",
+        "An end-to-end robotics build: a custom 3D printed chassis, ESP32 firmware and a ROS 2 stack on a laptop. The ESP32 streams timestamped encoder (50 Hz) and IMU (200 Hz) data over one serial link to a ROS 2 bridge node. I dropped the original monocular visual-inertial SLAM plan after working through its scale and initialisation problems on a slow ground robot. The new plan fuses wheel odometry and gyro in an EKF and uses RTAB-Map with learned monocular depth for mapping, built in Gazebo first, then on the hardware with Nav2.",
       technologies: [
         "ROS 2",
-        "Python",
-        "C++",
         "ESP32",
-        "Monocular SLAM",
-        "IMU Sensor Fusion",
-        "Wheel Odometry",
-        "Nav2",
+        "C++",
+        "Python",
+        "RTAB-Map",
+        "EKF",
+        "Gazebo",
+        "3D Printing",
       ],
       category: "Robotics",
       icon: Camera,
       highlights: [
-        "Monocular visual-inertial mapping without LiDAR",
-        "Quadrature encoder and IMU integration",
-        "Calibrated Logitech C270 camera pipeline",
-        "Modular ROS 2 autonomy stack",
+        "Encoder and IMU streaming at 50 and 200 Hz with zero checksum errors",
+        "Camera calibrated to 0.61 px reprojection error",
+        "Custom two-tier 3D printed chassis",
+        "Simulation first: Gazebo publishes the same topics as the real hardware",
       ],
       challenges: [
-        "Synchronizing ESP32 sensor timestamps for reliable fusion",
-        "Converting sparse monocular SLAM points into an occupancy map",
-        "Building a rigid, repeatable camera and IMU mounting system",
+        "Message stamps were arrival time, not read time; the bridge now stamps at read time",
+        "An ESP32 reset made micros() jump backwards and looked like a 71 minute time step; the bridge now detects resets",
+        "The first chassis print failed (misaligned holes, loose motors); revision 1 is in progress",
       ],
       outcomes: [
-        "Validated motor driver, IMU, camera, and encoder hardware",
-        "Completed camera calibration and ROS camera-info output",
-        "Established a foundation for EKF fusion and autonomous navigation",
+        "Wiring, sensor validation and camera calibration complete",
+        "ROS 2 sensor bridge running on the hardware",
+        "SLAM stack chosen; simulation stages are next",
       ],
       githubUrl: "https://github.com/nehith23/SLAM-rover",
       blogUrl: "/blog/chassis-i-researched-picked-and-didnt-print",
     },
     {
-      id: "1",
-      title:
-        "Hybrid 3D Reconstruction Pipeline for Cultural Heritage Preservation",
+      id: "2",
+      title: "Phone-Push World Model",
       description:
-        "Developed a pipeline combining unsynchronized photogrammetry and LiDAR data, aligned point clouds using ICP and trained a 3D Gaussian Splatting model for high-fidelity reconstruction.",
+        "Trained a dynamics model on tabletop pushes I filmed with my phone, then used it to plan pushes for a simulated Franka Panda in PyBullet.",
       fullDescription:
-        "This master's research project investigates hybrid 3D reconstruction for cultural heritage documentation by fusing unsynchronized photogrammetry and LiDAR datasets into metrically consistent models. The work demonstrates how neural rendering via 3D Gaussian Splatting can enhance photometric realism while maintaining metric accuracy using consumer-grade hardware.",
+        "I filmed 33 pushes of a box across a desk and extracted 543 state, push and next-state transitions with colour-marker tracking. A 1,571-parameter MLP trained on 424 real transitions, with no simulator data, predicts where the box will go for each candidate push. The planner picks the push predicted to land closest to the goal, the Panda executes it through contact physics, and the loop repeats. A hand-coded geometric controller was evaluated under the same protocol as a baseline.",
       technologies: [
-        "COLMAP",
-        "Open3D",
-        "LiDAR",
-        "3D Gaussian Splatting",
         "PyTorch",
+        "PyBullet",
+        "OpenCV",
+        "Model-Based Control",
+        "Python",
+      ],
+      category: "AI/ML",
+      icon: Brain,
+      highlights: [
+        "23 of 24 held-out targets within 5 mm (median error 3.85 mm)",
+        "Trained only on real recordings, no simulator data",
+        "21 tests and hashed artifacts; identical results on Windows and Linux",
+      ],
+      challenges: [
+        "Rejecting inconsistent tracking frames instead of interpolating them",
+        "Keeping every push within a single data split",
+        "Uneven data coverage across push directions",
+      ],
+      outcomes: [
+        "Adding 8 pilot pushes lifted development success from 8/12 to 12/12",
+        "The geometric baseline reached 24/24; the write-up analyses why learning did not help on this task",
+        "The one failure is reported and analysed, not hidden",
+      ],
+      githubUrl: "https://github.com/nehith23/phone-push-world-model",
+    },
+    {
+      id: "3",
+      title: "Visibility-Aware 3D Change Detection",
+      description:
+        "Compares two phone videos of a room and reports what was moved, added or removed in 3D, with position, size and a confidence score.",
+      fullDescription:
+        "Both videos are reconstructed jointly with VGGT, so they share one 3D frame, and the floor plus the phone height give metric scale. A point only counts as changed if a camera in the other video saw through that spot, which separates real changes from viewpoint, occlusion and missing coverage. Changed points are grouped into objects, CLIP names them, and a matching removal and addition are linked as a move.",
+      technologies: [
+        "PyTorch",
+        "VGGT",
+        "CLIP",
+        "Point Clouds",
+        "Multi-view Geometry",
       ],
       category: "Computer Vision",
       icon: Camera,
       highlights: [
-        "Unsynchronized photogrammetry-LiDAR fusion",
-        "Neural rendering with 3D Gaussian Splatting",
-        "Controlled illumination study",
+        "About 90% fewer false detections than a nearest-point diff",
+        "9 confident detections on the held-out room, all at real changes",
+        "4 of 4 changes found within 1 cm on a synthetic scene",
       ],
       challenges: [
-        "Resolving photogrammetric scale ambiguity through LiDAR-based ICP alignment",
-        "Fusing unsynchronized sensor data with varying capture rates",
-        "Achieving high-quality results with consumer-grade hardware",
+        "Fitting joint reconstruction on an 8 GB GPU: 25 to 45 frames per pass, linked by anchor frames",
+        "Alignment errors showing up as false changes",
+        "CLIP naming the surroundings instead of the object",
       ],
       outcomes: [
-        "Demonstrated reproducible ICP-based alignment without survey-grade control points",
-        "Validated 3D Gaussian Splatting for heritage workflows",
-        "Proof of concept for low-cost, high-quality 3D documentation",
+        "Code frozen before analysing the held-out recordings",
+        "Nothing confident reported when nothing changed",
+        "All videos and reconstructions released",
+      ],
+      githubUrl:
+        "https://github.com/nehith23/visibility-aware-3D-change-detection",
+    },
+    {
+      id: "4",
+      title:
+        "Hybrid 3D Reconstruction Pipeline for Cultural Heritage Preservation",
+      description:
+        "Fused unsynchronised photogrammetry and Livox LiDAR, moved COLMAP poses into the LiDAR metric frame, and trained 3D Gaussian Splatting on the corrected poses.",
+      fullDescription:
+        "My MSc thesis at UCL. I captured 3,618 frames (iPhone 15 Pro stills and 4K video) plus Livox Mid-360 LiDAR through ROS 2 at three lighting levels. ICP in CloudCompare aligns the LiDAR cloud to the COLMAP reconstruction; my script applies that transform to every camera pose and 3D point and re-orthonormalises the rotations with SVD, so 3D Gaussian Splatting trains on metrically grounded poses.",
+      technologies: [
+        "COLMAP",
+        "CloudCompare",
+        "Livox LiDAR",
+        "ROS 2",
+        "3D Gaussian Splatting",
+        "Python",
+      ],
+      category: "Computer Vision",
+      icon: Camera,
+      highlights: [
+        "4.5 to 5.8 cm alignment RMS across six capture conditions",
+        "Stills registered 95% of frames versus 77% for video",
+        "Controlled lighting study at 80, 240 and 470 lux",
+      ],
+      challenges: [
+        "No shared timestamp or trigger between the camera and the LiDAR",
+        "COLMAP's arbitrary scale",
+        "Specular glare under bright light",
+      ],
+      outcomes: [
+        "Showed that brighter light (470 lux) made results worse, and traced it to specular glare",
+        "Used stills for geometry and video frames as extra training views",
+        "A low-cost pipeline on consumer hardware",
       ],
       githubUrl: "https://github.com/nehith23/hybrid-3d-reconstruction",
     },
     {
-      id: "2",
-      title: "Graph-Based SLAM & ORB-SLAM2 Evaluation",
-      description:
-        "Modified ORB-SLAM2 to analyze feature selection and loop closure effects on trajectory estimation; benchmarked performance using COLMAP and EVO tools.",
-      fullDescription:
-        "This project documents major tasks in localization, mapping, and state estimation. It compares classical filtering methods (EKF) with modern graph-based optimization techniques (g2o/ORB-SLAM2) applied to real-world and benchmark datasets.",
-      technologies: ["ORB-SLAM2", "ROS2", "COLMAP"],
-      category: "Robotics",
-      icon: Brain,
-      highlights: [
-        "Factor graph SLAM outperforming EKF",
-        "Systematic ORB-SLAM2 parameter evaluation",
-        "Custom SfM reconstruction",
-      ],
-      challenges: [
-        "Implementing factor graph frameworks for real-time SLAM",
-        "Managing computational efficiency with loop closure",
-        "Handling cumulative drift in large-scale environments",
-      ],
-      outcomes: [
-        "Factor graphs prevented cumulative drift better than sequential EKF",
-        "Identified optimal feature counts for KITTI accuracy",
-        "Generated detailed 3D point clouds for indoor/outdoor scenes",
-      ],
-      githubUrl: "https://github.com/nehith23/Robot-Vision-and-Navigation",
-    },
-    {
-      id: "3",
-      title: "Structural Inspection Path Planning & Multi-Agent Swarm",
-      description:
-        "Designed inspection path planning using TSP optimization and implemented centralized/decentralized swarm control strategies for multi-agent drones.",
-      fullDescription:
-        "Research progressing from single-agent path planning to multi-agent swarm coordination. Simulates structural inspection using Simulated Annealing for TSP and A* for collision-free 3D planning. Implementation of centralized vs decentralized control for formation flight.",
-      technologies: [
-        "Python",
-        "ROS2",
-        "Simulated Annealing",
-        "A*",
-        "Swarm Intelligence",
-      ],
-      category: "Robotics",
-      icon: Zap,
-      highlights: [
-        "TSP optimization via Simulated Annealing",
-        "3D A* pathfinding with voxel obstacle avoidance",
-        "Hybrid swarm control strategies",
-      ],
-      challenges: [
-        "Optimizing waypoint visit order in 3D",
-        "Real-time pathfinding in dense obstacle fields",
-        "Managing emergent behavior in Boids-based swarms",
-      ],
-      outcomes: [
-        "100% success rate in single-agent inspection tasks",
-        "Superior scalability with decentralized control",
-        "Identified hybrid approach as optimal for precision vs exploration",
-      ],
-      githubUrl: "https://github.com/nehith23/uav-navigation-and-swarm-control",
-    },
-    {
-      id: "4",
-      title: "Motor Modelling & Trajectory Learning for 7-DoF Panda Arm",
-      description:
-        "Built neural networks to correct motor models and predict trajectories from Cartesian goals, integrated into a feedback control loop.",
-      fullDescription:
-        "Applying data-driven techniques to control a simulated 7-DoF Franka Panda robot. Learning correction terms for erroneous motor models and training regressors to predict full joint trajectories from Cartesian goals.",
-      technologies: [
-        "PyTorch",
-        "Franka Panda",
-        "Neural Networks",
-        "Feedback Control",
-      ],
-      category: "Robotics",
-      icon: Cpu,
-      highlights: [
-        "MLP-based correction learning for motor models",
-        "Trajectory generation from Cartesian goals",
-        "Smoothness analysis of MLP vs Random Forest",
-      ],
-      challenges: [
-        "Learning corrections for systematic model errors",
-        "Predicting smooth 7-joint trajectories from sparse inputs",
-        "Mitigating discontinuities in regression outputs",
-      ],
-      outcomes: [
-        "Validated MLP effectiveness for motor model correction",
-        "Produced smoother trajectories compared to Random Forest",
-        "Feasibility of learned inverse kinematics/dynamics",
-      ],
-      githubUrl: "https://github.com/nehith23/Learning-Based-Robot-Arm-Control",
-    },
-    {
       id: "5",
-      title: "EKF Localization & Model Predictive Control",
+      title: "ROS 2 Trajectory Navigation",
       description:
-        "Integrated EKF-based localization with MPC trajectory tracking, validated under sensor noise in PyBullet simulation.",
+        "A ROS 2 Humble package for a TurtleBot3 in Gazebo: path smoothing, trajectory generation, Pure Pursuit tracking and a reactive LiDAR safety layer.",
       fullDescription:
-        "Robust localization and control system for a differential drive robot using Model Predictive Control (MPC) for real-time tracking and Extended Kalman Filter (EKF) for state estimation under noisy conditions.",
-      technologies: ["MPC", "EKF", "PyBullet", "Python", "Control Theory"],
-      category: "Robotics",
-      icon: Brain,
-      highlights: [
-        "Real-time EKF state estimation",
-        "MPC optimization with constraints",
-        "Closed-loop adaptive control",
-      ],
-      challenges: [
-        "Filtering varying levels of sensor noise",
-        "Balancing MPC horizon with real-time performance",
-        "Synchronizing estimation and control loops",
-      ],
-      outcomes: [
-        "Stable navigation under noisy conditions",
-        "Robust target stabilization",
-        "Validated combined EKF-MPC architecture",
-      ],
-      githubUrl: "https://github.com/nehith23/Robot-Localization-MPC-EKF",
-    },
-    {
-      id: "6",
-      title: "Self-Reconfigurable Robots for Space Exploration",
-      description:
-        "Designed morphology-shifting robots in PyBullet with adaptive 'Octopus' and 'Turtle' modes for planetary navigation.",
-      fullDescription:
-        "Concept for a self-reconfigurable soft robot for planetary exploration. Autonomously switches between 'Turtle Mode' for efficient rolling and 'Octopus Mode' for crawling traversal of unstructured terrain.",
-      technologies: ["PyBullet", "Soft Robotics", "Python", "Simulation"],
-      category: "Robotics",
-      icon: Zap,
-      highlights: [
-        "Bio-inspired morphological adaptation",
-        "Dual locomotion modes (Rolling/Crawling)",
-        "Procedurally generated terrain testing",
-      ],
-      challenges: [
-        "Simulating soft-body deformation in rigid-body engines",
-        "Generating traction for crawling motion",
-        "Autonomous mode switching logic",
-      ],
-      outcomes: [
-        "Stable rolling locomotion on uneven terrain",
-        "Validated morphology switching strategy",
-        "Feasibility for multi-terrain planetary missions",
-      ],
-      githubUrl:
-        "https://github.com/nehith23/Self-Reconfigurable-Soft-Robot-for-Space-Exploration",
-    },
-    {
-      id: "7",
-      title: "Drone Landing on Astronomical Object",
-      description:
-        "Applied computer vision for segmentation, geometric estimation, and rotation analysis using stereo camera and LiDAR data.",
-      fullDescription:
-        "Perception algorithms for autonomous drone landing in space. Integrates segmentation, motion tracking, and rotation analysis to estimate geometric and dynamic properties of a target object.",
-      technologies: ["OpenCV", "Stereo Vision", "LiDAR", "RANSAC", "features"],
-      category: "Computer Vision",
-      icon: Camera,
-      highlights: [
-        "Multi-method image segmentation",
-        "Stereo depth for geometric estimation",
-        "Rotation cycle detection",
-      ],
-      challenges: [
-        "Robust segmentation under varying illumination",
-        "Extracting geometry from noisy point clouds",
-        "Real-time rotation estimation",
-      ],
-      outcomes: [
-        "High segmentation accuracy (IoU/AUC)",
-        "Precise geometric parameter extraction",
-        "Actionable velocity estimates for control",
-      ],
-      githubUrl:
-        "https://github.com/nehith23/Drone-Landing-on-Astronomical-Object",
-    },
-    {
-      id: "8",
-      title: "ROS2 Trajectory Navigation",
-      description:
-        "Full ROS2 pipeline for path smoothing, trajectory generation, and trajectory tracking for a differential-drive robot with reactive LIDAR obstacle avoidance.",
-      fullDescription:
-        "Full ROS2 pipeline for path smoothing, trajectory generation, and trajectory tracking for a differential-drive robot. Implements cubic spline interpolation, trapezoidal velocity profiles, and Pure Pursuit control with reactive LIDAR obstacle avoidance.",
-      technologies: ["ROS2", "Python", "Gazebo", "Pure Pursuit", "Docker"],
+        "Cubic spline smoothing turns discrete waypoints into a C2-continuous path, a trapezoidal velocity profile respects acceleration limits, Pure Pursuit tracks the path, and a LiDAR safety layer slows or stops the robot near obstacles. The algorithms are kept separate from ROS so they can be unit tested without it.",
+      technologies: ["ROS 2", "Python", "Gazebo", "Pure Pursuit", "Docker"],
       category: "Robotics",
       icon: Zap,
       highlights: [
         "Cubic spline path smoothing with C2 continuity",
-        "Trapezoidal velocity profiling with acceleration constraints",
-        "Pure Pursuit controller with LIDAR obstacle avoidance",
+        "Trapezoidal velocity profile with acceleration limits",
+        "Pure Pursuit controller with a LiDAR safety layer",
       ],
       challenges: [
-        "Arc-length parameterization for uniform spline sampling",
-        "Velocity modulation on high-curvature segments",
-        "Separating core algorithm logic from ROS2 nodes for unit testability",
+        "Arc-length parameterisation for uniform spline sampling",
+        "Slowing down on high-curvature segments",
+        "Separating algorithm logic from ROS 2 nodes for unit testing",
       ],
       outcomes: [
-        "Mean cross-track error of 0.4cm over 9.59m path",
+        "0.4 cm mean cross-track error over a 9.59 m path in a kinematic simulation of the controller",
         "38 unit tests across all core modules",
-        "Dockerised for reproducible deployment",
+        "Dockerised for reproducible runs",
       ],
       githubUrl: "https://github.com/nehith23/trajectory-navigation",
+    },
+    {
+      id: "6",
+      title: "Multi-Drone Swarm Control & Inspection Path Planning",
+      description:
+        "Team coursework: inspection path planning with TSP and A*, and centralised vs decentralised swarm control, flown on physical Crazyflie drones.",
+      fullDescription:
+        "For structural inspection, the waypoint order comes from a travelling salesman problem solved with simulated annealing, and A* plans collision-free paths on a 3D voxel occupancy grid. For the swarm, we compared centralised control (leader-follower plus a multi-agent path finding hybrid) against decentralised Boids, then flew the swarm controllers on physical Crazyflie drones.",
+      technologies: [
+        "Python",
+        "Simulated Annealing",
+        "A*",
+        "Boids",
+        "Crazyflie",
+      ],
+      category: "Robotics",
+      icon: Zap,
+      highlights: [
+        "TSP ordering via simulated annealing",
+        "3D A* on a voxel occupancy grid",
+        "Swarm controllers flown on physical Crazyflie drones",
+      ],
+      challenges: [
+        "Finding the visit order for inspection points in 3D",
+        "Planning through dense obstacle fields",
+        "Getting a Boids swarm through narrow passages",
+      ],
+      outcomes: [
+        "Single-drone inspection succeeded in every test environment",
+        "Centralised control handled narrow passages and moving obstacles where Boids failed",
+        "Boids was faster in open formation flight",
+      ],
+      githubUrl: "https://github.com/nehith23/uav-navigation-and-swarm-control",
+    },
+    {
+      id: "7",
+      title: "Estimation, SLAM & Control",
+      description:
+        "UCL coursework: EKF with MPC for a simulated differential-drive robot, factor graph SLAM against EKF-SLAM, and ORB-SLAM2 evaluation on KITTI.",
+      fullDescription:
+        "In a team project, combined an EKF with MPC for a simulated differential-drive robot in PyBullet, using noisy range-bearing measurements from 20 landmarks. Individually, compared factor graph SLAM (g2o) against EKF-SLAM and evaluated monocular ORB-SLAM2 on the KITTI and TUM benchmarks, testing how feature count, loop closure and outlier rejection affect accuracy.",
+      technologies: ["EKF", "MPC", "g2o", "ORB-SLAM2", "PyBullet", "KITTI"],
+      category: "Robotics",
+      icon: Brain,
+      highlights: [
+        "EKF with MPC: 1.4 to 9.8 cm steady-state error from three start positions",
+        "The factor graph drifted less than EKF-SLAM",
+        "ORB-SLAM2 on KITTI 07: 4.91 m RMSE",
+      ],
+      challenges: [
+        "Filtering noisy range-bearing measurements",
+        "The cost of full factor graph re-optimisation at every step",
+        "Scale drift in monocular SLAM",
+      ],
+      outcomes: [
+        "Without loop closure, KITTI 07 RMSE rose to 6.51 m",
+        "Without outlier rejection, it rose to 6.87 m",
+        "Pruning landmark observations cut optimisation time with little loss in accuracy",
+      ],
+      githubUrl: "https://github.com/nehith23/Robot-Vision-and-Navigation",
+    },
+    {
+      id: "8",
+      title: "Precision Manipulation & Adaptive Classification",
+      description:
+        "Team coursework: perception and grasp planning for a simulated Franka Panda in Gazebo that picks, classifies and places noughts and crosses.",
+      fullDescription:
+        "The point cloud is segmented with height and range filters plus Euclidean clustering. Each cluster is projected to a 2D binary image, and OpenCV contours give its orientation and tell noughts from crosses by their holes. Grasps are planned per shape and aligned to that orientation, the table height is detected automatically, and target objects are retrieved from cluttered scenes with obstacles.",
+      technologies: ["C++", "PCL", "MoveIt", "Gazebo", "OpenCV"],
+      category: "Robotics",
+      icon: Cpu,
+      highlights: [
+        "Point cloud segmentation and Euclidean clustering",
+        "Shape-specific, orientation-aware grasp planning",
+        "Automatic table height detection",
+      ],
+      challenges: [
+        "Telling noughts from crosses at any rotation",
+        "Variable table heights",
+        "Cluttered scenes with obstacles",
+      ],
+      outcomes: [
+        "Reliable pick and place of both shapes",
+        "Shape classification against reference shapes",
+        "Object retrieval in cluttered scenes",
+      ],
+      githubUrl:
+        "https://github.com/nehith23/Pick-n-Place-manipulation-using-7-DOF-robot-arm",
     },
   ];
 

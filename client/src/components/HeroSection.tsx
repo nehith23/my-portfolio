@@ -40,7 +40,7 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-center gap-3 text-muted-foreground">
               <div className="flex items-center gap-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/10">
                 <GraduationCap className="w-4 h-4" />
-                <span className="text-sm font-medium">Master's Graduate in Robotics & AI</span>
+                <span className="text-sm font-medium">Robotics Engineer · Perception, SLAM & 3D Vision · Robot Learning</span>
               </div>
             </div>
 
@@ -65,7 +65,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="text-lg text-muted-foreground max-w-3xl leading-relaxed mb-10 font-light"
           >
-            I develop intelligent systems that bridge the gap between abstract computation and physical reality. My work focuses on the full robotics stack — integrating perception, reasoning, and control to create machines that can navigate, adapt, and perform effectively within the complexity of the human world.
+            I build robots and perception systems on real data and test them against honest baselines. Recent work: a world model trained on my own pushing videos that steers a simulated Franka Panda to within 5 mm, a 3D change detector that cut false detections by about 90%, and a SLAM rover I'm building from raw components. MSc Robotics & AI, UCL.
           </motion.p>
 
           <motion.div
@@ -74,7 +74,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
             className="flex flex-wrap justify-center gap-3 mb-10"
           >
-            {["4 Published Papers", "UCL Xplore Winner", "MSc Robotics & AI", "BTech First Class Honours"].map((award, i) => (
+            {["4 Published Papers", "UCL Xplore Winner", "MSc Robotics & AI", "BTech First Class with Distinction"].map((award, i) => (
               <div key={i} className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm font-medium text-foreground/80 hover:bg-white/10 transition-colors cursor-default">
                 {award}
               </div>
@@ -143,8 +143,8 @@ export default function HeroSection() {
               <div className="text-sm text-muted-foreground uppercase tracking-wider">Publications</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent mb-1">8+</div>
-              <div className="text-sm text-muted-foreground uppercase tracking-wider">Research Projects</div>
+              <div className="text-4xl font-bold text-accent mb-1">6+</div>
+              <div className="text-sm text-muted-foreground uppercase tracking-wider">Projects</div>
             </div>
           </motion.div>
 
