@@ -16,7 +16,7 @@ export default function SkillsSection() {
       icon: Code,
       skills: [
         "Python (Proficient)",
-        "C++ (Working Knowledge)",
+        "C++",
         "MATLAB",
         "LaTeX",
       ],

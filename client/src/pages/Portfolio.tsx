@@ -6,6 +6,7 @@ import PublicationsSection from "@/components/PublicationsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
+import BlogSection from "@/components/BlogSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -44,6 +45,7 @@ export default function Portfolio() {
         <ExperienceSection />
         <EducationSection />
         <SkillsSection />
+        <BlogSection />
         <ContactSection />
       </main>
       <Footer />
