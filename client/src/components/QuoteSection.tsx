@@ -1,5 +1,6 @@
-import roboticsBackground from '@assets/image_1759772285383.png';
 import ScrollReveal from '@/components/animations/ScrollReveal';
+
+const roboticsBackground = '/attached_assets/image_1759772285383.png';
 
 export default function QuoteSection() {
   return (
